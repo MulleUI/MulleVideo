@@ -14,6 +14,7 @@
    dependencies =
    (
       {
+         description="Even though you can already generate AVI files, this library has not reached a";
          domain="github";
          name="libgwavi";
          repo="libgwavi";
@@ -21,7 +22,7 @@
          user="MulleUI";
       },
       {
-         description="📸 MulleImage defines UIImage and provides some image file formats";
+         description="Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.";
          domain="github";
          name="MulleImage";
          repo="MulleImage";
