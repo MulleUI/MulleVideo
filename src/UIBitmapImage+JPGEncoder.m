@@ -60,11 +60,19 @@ static void  my_tje_write_func( void* context, void* data, int size)
    NSUInteger            lineLength;
    struct mulle_buffer   buffer;
    struct CGBitmapInfo   bitmapInfo;
+   UIBitmapImage         *image;
    void                  *bytes;
    struct mulle_data     data;
 
    bitmapInfo = [self bitmapInfo];
-   bytes      = [self bytes];
+   bitmapInfo = CGBitmapInfoMakeWH( bitmapInfo.size.width,
+                                    bitmapInfo.size.height,
+                                    0,
+                                    CGBitmapEncodingRGBABytes);
+   image      = [self bitmapImageForBitmapInfo:bitmapInfo
+                                     allocator:NULL];
+   bitmapInfo = [image bitmapInfo];
+   bytes      = [image bytes];
    if( ! bytes)
       return( mulle_data_make_invalid());
 

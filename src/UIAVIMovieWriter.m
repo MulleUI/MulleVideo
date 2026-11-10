@@ -123,6 +123,13 @@
 
 - (BOOL) close
 {
+   //
+   // -finalize sends -close again, so a writer that the caller already closed
+   // must not hand NULL to gwavi. Closing twice is a no-op.
+   //
+   if( ! _gwavi)
+      return( YES);
+
    if( gwavi_close( _gwavi))
       return( NO);
 
