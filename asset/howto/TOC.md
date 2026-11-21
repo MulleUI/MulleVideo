@@ -1,0 +1,7 @@
+# Table of contents
+
+| ID | Title | What it covers | Members | Updated | Tags |
+|---|---|---|---|---|---|
+| coder/mulle-video | mulle-video | Use this bundle when you touch the repo's exported video-writing surface. The useful local split is: `UIAVIMovieWriter` for AVI output, `UIBitmapImage (JPGEncoder)` for JPEG bytes, and `tiny-jpeg.h` only when you must bypass the Objective-C wrapper. | quirks,patterns | 2026-07-25 | avi, jpgencoder, mjpeg, mulle-video, patterns, quirks, tiny-jpeg, uiavimoviewriter, uibitmapimage |
+| debugger/mulle-video | mulle-video | Use this bundle when the repo's video path fails at movie creation, frame writing, JPEG encoding, or queued shutdown. The local split is: `UIAVIMovieWriter` for AVI output, `UIBitmapImage (JPGEncoder)` for JPEG bytes, and `tiny-jpeg.h` only when the failure is below the Objective-C wrapper. | quirks,patterns | 2026-07-25 | avi, debugger, jpgencoder, mjpeg, mulle-video, patterns, quirks, tiny-jpeg, uiavimoviewriter |
+| verifier/mulle-video | mulle-video | Use this bundle when user code writes `.avi` files through `UIAVIMovieWriter` or calls the JPEG category directly. This repo does **not** expose MulleVideo-specific trace environment variables or debug-only helper classes; the local verifier value is the demo trace recipe, the queued writer demo, and a few non-obvious writer/encoder failure contracts. |  | 2026-07-25 | avi, invocation-queue, jpgencoder, mjpeg, runtime-trace |

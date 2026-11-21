@@ -15,7 +15,7 @@ mulle-sde code search "MULLE_OBJC_TRACE_METHOD_CALL"
 
 ## Local references
 
-- `asset/dox/TOC.md`
+- `asset/dox/api/toc/index.md`
 - `src/MulleVideo.h`
 - `src/UIAVIMovieWriter.h`
 - `src/UIBitmapImage+JPGEncoder.h`
