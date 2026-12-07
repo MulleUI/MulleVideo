@@ -1,5 +1,7 @@
 # MulleVideo
 
+Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
+
 #### Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
 
 
@@ -40,66 +42,26 @@ It works, sometimes.
 
 ## Add
 
-
-
-
-
-### Add MulleVideo as a cmake subproject
-
-In your code include its header:
-
-``` c
-#include <MulleVideo/MulleVideo.h>
-```
-
-Add MulleVideo and its dependencies to your `CMakeLists.txt` with
-[FetchContent](https://cmake.org/cmake/help/latest/module/FetchContent.html):
-
-``` cmake
-include( FetchContent)
-
-include_directories( SYSTEM "${CMAKE_BINARY_DIR}/include")
-
-set( LIBGWAVI_TAG "master" CACHE STRING "branch or tag to fetch libgwavi from")
-
-FetchContent_Declare( LIBGWAVI
-   GIT_REPOSITORY https://github.com/MulleUI/libgwavi.git
-   GIT_TAG        "${LIBGWAVI_TAG}")
-FetchContent_MakeAvailable( LIBGWAVI)
-
-set( MULLEIMAGE_TAG "master" CACHE STRING "branch or tag to fetch MulleImage from")
-
-FetchContent_Declare( MULLEIMAGE
-   GIT_REPOSITORY https://github.com/MulleUI/MulleImage.git
-   GIT_TAG        "${MULLEIMAGE_TAG}")
-FetchContent_MakeAvailable( MULLEIMAGE)
-
-set( MULLE__OBJC__TOOLS_TAG "master" CACHE STRING "branch or tag to fetch mulle-objc-tools from")
-
-FetchContent_Declare( MULLE__OBJC__TOOLS
-   GIT_REPOSITORY https://github.com/mulle-objc/mulle-objc-tools.git
-   GIT_TAG        "${MULLE__OBJC__TOOLS_TAG}")
-FetchContent_MakeAvailable( MULLE__OBJC__TOOLS)
-
-set( MULLEVIDEO_TAG "master" CACHE STRING "branch or tag to fetch MulleVideo from")
-
-FetchContent_Declare( MULLEVIDEO
-   GIT_REPOSITORY https://github.com/MulleUI/MulleVideo.git
-   GIT_TAG        "${MULLEVIDEO_TAG}")
-FetchContent_MakeAvailable( MULLEVIDEO)
-
-target_link_libraries( ${PROJECT_NAME} PUBLIC MulleVideo)
-```
-
-Or add to your mulle-sde project with:
+Use [mulle-sde](https://mulle-sde.github.io/) to add MulleVideo to your project:
 
 ``` sh
 mulle-sde add github:MulleUI/MulleVideo
 ```
 
+To only add the sources of MulleVideo with dependency
+sources use [clib](https://github.com/clibs/clib):
+
+
+``` sh
+clib install --out src/MulleUI MulleUI/MulleVideo
+```
+
+Add `-isystem src/MulleUI` to your `CFLAGS` and compile all the sources that were downloaded with your project.
+
+
 ## Install
 
-Use [mulle-sde](//github.com/mulle-sde) to build and install MulleVideo and all dependencies:
+Use [mulle-sde](https://mulle-sde.github.io/) to build and install MulleVideo and all dependencies:
 
 ``` sh
 mulle-sde install --prefix /usr/local \
