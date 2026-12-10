@@ -68,7 +68,7 @@ Designated initializer. Creates the AVI file at the specified path with the give
 ```objc
 - (BOOL) close;
 ```
-Finalizes and closes the AVI file. Must be called before the object is deallocated. Returns `YES` on success.
+Finalizes and closes the AVI file. Must be called before the object is deallocated. Returns `YES` on success. Closing an already-closed writer is a no-op that returns `YES`.
 
 **Core Operations:**
 
@@ -97,7 +97,7 @@ Currently the only supported codec is MJPEG (value 0).
 
 #### Macro
 ```c
-#define MULLE_VIDEO_VERSION  ((0UL << 20) | (0 << 8) | 3)
+#define MULLE_VIDEO_VERSION  ((0UL << 20) | (0 << 8) | 4)
 ```
 Version identifier for compile-time API checks. Encoded as `(MAJOR << 20) | (MINOR << 8) | PATCH`.
 
@@ -118,7 +118,7 @@ Encodes the bitmap image to JPEG format with default quality (75%). Returns a `m
 - (struct mulle_data) JPGCDataWithQuality:(CGFloat) quality
                                 allocator:(struct mulle_allocator *) allocator;
 ```
-Encodes the bitmap image to JPEG with specified quality and allocator. Quality ranges from 0-100 and is mapped to TinyJPEG quality levels (1-3). If `allocator` is `NULL`, uses the default allocator. Returns a `mulle_data` structure. The caller must free the returned data.
+Encodes the bitmap image to JPEG with specified quality and allocator. Quality ranges from 0-100 and is mapped to TinyJPEG quality levels (1-3). If `allocator` is `NULL`, uses the default allocator. Returns a `mulle_data` structure. The caller must free the returned data. Images that are not already RGBA are converted to RGBA before encoding.
 
 ### 3.4. `tiny-jpeg.h` (Third-party Library)
 

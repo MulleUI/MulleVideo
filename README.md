@@ -1,7 +1,5 @@
 # MulleVideo
 
-Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
-
 #### Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
 
 
@@ -42,22 +40,132 @@ It works, sometimes.
 
 ## Add
 
-Use [mulle-sde](https://mulle-sde.github.io/) to add MulleVideo to your project:
+
+
+
+
+### Add MulleVideo as a cmake subproject
+
+In your code include its header:
+
+``` c
+#include <MulleVideo/MulleVideo.h>
+```
+
+Add MulleVideo and its dependencies to your `CMakeLists.txt` with
+[FetchContent](https://cmake.org/cmake/help/latest/module/FetchContent.html):
+
+``` cmake
+include( FetchContent)
+
+include_directories( SYSTEM "${CMAKE_BINARY_DIR}/include")
+
+set( LIBGWAVI_TAG "master" CACHE STRING "branch or tag to fetch libgwavi from")
+
+FetchContent_Declare( LIBGWAVI
+   GIT_REPOSITORY https://github.com/MulleUI/libgwavi.git
+   GIT_TAG        "${LIBGWAVI_TAG}")
+FetchContent_MakeAvailable( LIBGWAVI)
+
+set( STDTHREADS_TAG "master" CACHE STRING "branch or tag to fetch stdthreads from")
+
+FetchContent_Declare( STDTHREADS
+   GIT_REPOSITORY 
+   GIT_TAG        "${STDTHREADS_TAG}")
+FetchContent_MakeAvailable( STDTHREADS)
+
+set( PTHREAD_TAG "master" CACHE STRING "branch or tag to fetch pthread from")
+
+FetchContent_Declare( PTHREAD
+   GIT_REPOSITORY 
+   GIT_TAG        "${PTHREAD_TAG}")
+FetchContent_MakeAvailable( PTHREAD)
+
+set( MULLE__CORE_TAG "master" CACHE STRING "branch or tag to fetch mulle-core from")
+
+FetchContent_Declare( MULLE__CORE
+   GIT_REPOSITORY https://github.com/mulle-core/mulle-core.git
+   GIT_TAG        "${MULLE__CORE_TAG}")
+FetchContent_MakeAvailable( MULLE__CORE)
+
+set( MULLE__CORE__ALL__LOAD_TAG "master" CACHE STRING "branch or tag to fetch mulle-core-all-load from")
+
+FetchContent_Declare( MULLE__CORE__ALL__LOAD
+   GIT_REPOSITORY https://github.com/mulle-core/mulle-core-all-load.git
+   GIT_TAG        "${MULLE__CORE__ALL__LOAD_TAG}")
+FetchContent_MakeAvailable( MULLE__CORE__ALL__LOAD)
+
+set( MULLE__OBJC__RUNTIME_TAG "master" CACHE STRING "branch or tag to fetch mulle-objc-runtime from")
+
+FetchContent_Declare( MULLE__OBJC__RUNTIME
+   GIT_REPOSITORY https://github.com/mulle-objc/mulle-objc-runtime.git
+   GIT_TAG        "${MULLE__OBJC__RUNTIME_TAG}")
+FetchContent_MakeAvailable( MULLE__OBJC__RUNTIME)
+
+set( MULLE__OBJC__DEBUG_TAG "master" CACHE STRING "branch or tag to fetch mulle-objc-debug from")
+
+FetchContent_Declare( MULLE__OBJC__DEBUG
+   GIT_REPOSITORY https://github.com/mulle-objc/mulle-objc-debug.git
+   GIT_TAG        "${MULLE__OBJC__DEBUG_TAG}")
+FetchContent_MakeAvailable( MULLE__OBJC__DEBUG)
+
+set( MULLE__OBJC__CC_TAG "master" CACHE STRING "branch or tag to fetch mulle-objc-cc from")
+
+FetchContent_Declare( MULLE__OBJC__CC
+   GIT_REPOSITORY https://github.com/mulle-cc/mulle-objc-cc.git
+   GIT_TAG        "${MULLE__OBJC__CC_TAG}")
+FetchContent_MakeAvailable( MULLE__OBJC__CC)
+
+set( MULLEOBJC_TAG "master" CACHE STRING "branch or tag to fetch MulleObjC from")
+
+FetchContent_Declare( MULLEOBJC
+   GIT_REPOSITORY https://github.com/mulle-objc/MulleObjC.git
+   GIT_TAG        "${MULLEOBJC_TAG}")
+FetchContent_MakeAvailable( MULLEOBJC)
+
+set( ZLIB_TAG "master" CACHE STRING "branch or tag to fetch zlib from")
+
+FetchContent_Declare( ZLIB
+   GIT_REPOSITORY https://github.com/madler/zlib.git
+   GIT_TAG        "${ZLIB_TAG}")
+FetchContent_MakeAvailable( ZLIB)
+
+set( MULLE__GFX_TAG "master" CACHE STRING "branch or tag to fetch mulle-gfx from")
+
+FetchContent_Declare( MULLE__GFX
+   GIT_REPOSITORY https://github.com/mulle-gfx/mulle-gfx.git
+   GIT_TAG        "${MULLE__GFX_TAG}")
+FetchContent_MakeAvailable( MULLE__GFX)
+
+set( MULLEIMAGE_TAG "master" CACHE STRING "branch or tag to fetch MulleImage from")
+
+FetchContent_Declare( MULLEIMAGE
+   GIT_REPOSITORY https://github.com/MulleUI/MulleImage.git
+   GIT_TAG        "${MULLEIMAGE_TAG}")
+FetchContent_MakeAvailable( MULLEIMAGE)
+
+set( MULLE__OBJC__TOOLS_TAG "master" CACHE STRING "branch or tag to fetch mulle-objc-tools from")
+
+FetchContent_Declare( MULLE__OBJC__TOOLS
+   GIT_REPOSITORY https://github.com/mulle-objc/mulle-objc-tools.git
+   GIT_TAG        "${MULLE__OBJC__TOOLS_TAG}")
+FetchContent_MakeAvailable( MULLE__OBJC__TOOLS)
+
+set( MULLEVIDEO_TAG "master" CACHE STRING "branch or tag to fetch MulleVideo from")
+
+FetchContent_Declare( MULLEVIDEO
+   GIT_REPOSITORY https://github.com/MulleUI/MulleVideo.git
+   GIT_TAG        "${MULLEVIDEO_TAG}")
+FetchContent_MakeAvailable( MULLEVIDEO)
+
+target_link_libraries( ${PROJECT_NAME} PUBLIC MulleVideo)
+```
+
+Or add to your mulle-sde project with:
 
 ``` sh
 mulle-sde add github:MulleUI/MulleVideo
 ```
-
-To only add the sources of MulleVideo with dependency
-sources use [clib](https://github.com/clibs/clib):
-
-
-``` sh
-clib install --out src/MulleUI MulleUI/MulleVideo
-```
-
-Add `-isystem src/MulleUI` to your `CFLAGS` and compile all the sources that were downloaded with your project.
-
 
 ## Install
 
