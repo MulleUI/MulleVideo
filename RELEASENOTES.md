@@ -1,6 +1,8 @@
 ### 0.0.4
 
 
+
+
 * add FetchContent-based instructions for using MulleVideo as a CMake subproject
 * document that closing an already-closed AVI writer is a no-op that returns YES
 * document that JPGCDataWithQuality: converts non-RGBA images to RGBA before encoding
